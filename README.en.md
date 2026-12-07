@@ -182,7 +182,19 @@ Flags are highlighted in red and counted in the statistics and the analysis like
 - **Manage**: review and remove what you have added
 - **Kept**: the list lives in this browser's localStorage
 
+URL schemes and hosts are matched without case sensitivity; paths, queries, fragments and
+user information retain case. POSIX paths, Bitcoin addresses and CTF flags are also
+case-sensitive. IP addresses, domains, email addresses, hashes, CVE and MITRE IDs,
+registry keys and Windows paths keep the existing case-insensitive behavior.
+Add one supported IOC at a time, then press Analyse after changing the list.
+
+The old storage format lowercased every value, so the original spelling of URLs and
+POSIX paths cannot be recovered. These entries remain under “Old entries to re-enter”
+and are not used for exclusions. Add the correct spelling to activate an entry and remove
+its old counterpart from that section. Use × to remove an unwanted old entry.
+
 ### Export
+
 - **JSON**: structured data for another tool
 - **CSV**: for a spreadsheet
 - **TXT**: a plain report
@@ -220,6 +232,11 @@ Timestamps are read in five shapes: ISO 8601, Apache, BIND, a simple form and sy
 without an offset is compared as UTC, a yearless syslog line is compared as 1970, and the
 original spelling is what appears on screen. The result does not depend on the reader's
 time zone.
+
+ISO fractional seconds accept one or more digits and retain the full source spelling,
+including the time zone. Comparison uses milliseconds, truncating digits beyond the
+third decimal place. Events within the same millisecond therefore have no finer ordering.
+An incomplete fraction or offset is not accepted as a shorter, valid-looking timestamp.
 
 ### Customising it
 - **A new IOC pattern**: edit the regular expressions in `js/config.js`

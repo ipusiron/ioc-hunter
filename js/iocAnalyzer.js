@@ -14,7 +14,7 @@ export class IOCAnalyzer {
   analyze(text) {
     const allMatches = scan(text);
     this.matches = this.whitelistManager?.isEnabled()
-      ? allMatches.filter(match => !this.whitelistManager.contains(match.value))
+      ? allMatches.filter(match => !this.whitelistManager.contains(match.value, match.type))
       : allMatches;
 
     return {

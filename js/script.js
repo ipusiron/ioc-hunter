@@ -45,18 +45,18 @@ class IOCHunterApp {
     // ホワイトリスト関連のイベントバインド
     this.ui.bindAddWhitelistHandler(() => this.handleAddWhitelist());
     this.ui.bindWhitelistToggleHandler((e) => this.handleWhitelistToggle(e));
-    this.ui.setRemoveWhitelistHandler((ioc) => this.handleRemoveWhitelist(ioc));
+    this.ui.setRemoveWhitelistHandler((ioc, pending) => this.handleRemoveWhitelist(ioc, pending));
     
     // ホワイトリストの初期化
     this.whitelistManager.init();
     this.analyzer.setWhitelistManager(this.whitelistManager);
     this.whitelistManager.setOnChangeCallback((data) => {
-      this.ui.updateWhitelistDisplay(data.whitelist);
+      this.ui.updateWhitelistDisplay(data.whitelist, data.pendingReview);
     });
     
     // 初期表示を更新
     this.ui.setWhitelistEnabled(this.whitelistManager.isEnabled());
-    this.ui.updateWhitelistDisplay(this.whitelistManager.getAll());
+    this.ui.updateWhitelistDisplay(this.whitelistManager.getAll(), this.whitelistManager.getPendingReview());
     
     this.darkModeHandler.init();
     this.darkModeHandler.setOnToggleCallback(() => {
@@ -223,6 +223,10 @@ class IOCHunterApp {
   handleAddWhitelist() {
     const ioc = this.ui.getWhitelistInput();
     if (ioc.trim()) {
+      if (!this.whitelistManager.isValid(ioc)) {
+        this.ui.showError(t('error.invalidIoc'));
+        return;
+      }
       if (this.whitelistManager.add(ioc)) {
         this.ui.clearWhitelistInput();
       } else {
@@ -231,8 +235,9 @@ class IOCHunterApp {
     }
   }
 
-  handleRemoveWhitelist(ioc) {
-    this.whitelistManager.remove(ioc);
+  handleRemoveWhitelist(ioc, pending) {
+    if (pending) this.whitelistManager.removePending(ioc);
+    else this.whitelistManager.remove(ioc);
   }
 
   handleWhitelistToggle(event) {
