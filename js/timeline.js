@@ -20,8 +20,9 @@ function offsetOf(value) {
 // Patterns retain the exact display text; only the comparison key is normalized.
 const FORMATS = [
   {
-    regex: /(?<!\d)(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{3}))?(Z|[+-]\d{2}:\d{2})?/g,
-    parse: m => keyOf(...m.slice(1, 7), m[7] || 0, offsetOf(m[8])), hasYear: true
+    regex: /(?<![\w.])(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?(Z|[+-]\d{2}:\d{2})?(?![\w.:+-])/g,
+    // Compare at millisecond precision, truncating finer digits without changing the source text.
+    parse: m => keyOf(...m.slice(1, 7), (m[7] || '').padEnd(3, '0').slice(0, 3), offsetOf(m[8])), hasYear: true
   },
   {
     regex: /\[(\d{2})\/(\w{3})\/(\d{4}):(\d{2}):(\d{2}):(\d{2})\s+([+-]\d{4})\]/g,

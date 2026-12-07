@@ -394,12 +394,21 @@ html.dark-mode #addWhitelistButton:hover {
 }
 
 .whitelist-display {
-  max-height: 200px;
-  overflow-y: auto;
   border: 1px solid #ddd;
   border-radius: 4px;
   padding: 10px;
   background: white;
+}
+
+.whitelist-items {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.whitelist-pending {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid currentColor;
 }
 
 html.dark-mode .whitelist-display {

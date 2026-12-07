@@ -62,6 +62,11 @@ Manual testing using sample files in `samples/`:
 - `scanner.js` and `timeline.js` stay free of wording and of `I18n` (tests enforce this)
 - Do not put `data-i18n` on a slot that JavaScript writes into, or on an attribute that changes with state
 - Timestamp display preserves source spelling; offset-free values compare as UTC and yearless syslog uses 1970
+- ISO fractions accept all digits and truncate beyond milliseconds for comparison; reject incomplete timestamp tokens
+- Whitelist keys include the IOC type. Preserve source spelling; URL keys fold only scheme/host, not user info/path/query/fragment
+- POSIX paths, Bitcoin addresses and flags are case-sensitive; other supported types retain their existing insensitive matching
+- Version 2 whitelist storage keeps typed entries and pendingReview. Lossy legacy case-sensitive entries must remain inactive
+  until explicitly re-entered; retain them for review and removal, never guess their original case
 - No external APIs, dependencies, checksum classification, or runtime TLD downloads
 - Do not modify old screenshots or sample fixtures to make tests pass
 - Preserve README metadata structure and identity values

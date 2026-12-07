@@ -160,8 +160,9 @@ export class UIController {
     this.elements.enableWhitelist.checked = enabled;
   }
 
-  updateWhitelistDisplay(whitelist) {
+  updateWhitelistDisplay(whitelist, pendingReview = []) {
     this.whitelist = whitelist;
+    this.pendingReview = pendingReview;
     const html = whitelist.length === 0 
       ? `<p class="whitelist-empty">${escapeHtml(t('whitelist.empty'))}</p>`
       : whitelist.map(ioc => `
@@ -172,21 +173,34 @@ export class UIController {
           </div>
         `).join('');
     
-    this.elements.whitelistDisplay.innerHTML = html;
+    const pending = pendingReview.length ? `
+      <section class="whitelist-pending">
+        <h3>${escapeHtml(t('whitelist.pendingHeading'))}</h3>
+        <p role="status">${escapeHtml(t('whitelist.pendingHelp'))}</p>
+        <div class="whitelist-items">
+        ${pendingReview.map(ioc => `
+          <div class="whitelist-item">
+            <span>${escapeHtml(ioc)}</span>
+            <button class="remove-btn" data-pending="true" data-ioc="${escapeHtml(ioc)}"
+              aria-label="${escapeHtml(t('whitelist.removePending', { value: ioc }))}">×</button>
+          </div>`).join('')}
+        </div>
+      </section>` : '';
+    this.elements.whitelistDisplay.innerHTML = `<div class="whitelist-items">${html}</div>` + pending;
 
     // 削除ボタンのイベントリスナー
     this.elements.whitelistDisplay.querySelectorAll('.remove-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const ioc = e.target.dataset.ioc;
         if (this.onRemoveWhitelistItem) {
-          this.onRemoveWhitelistItem(ioc);
+          this.onRemoveWhitelistItem(ioc, e.target.dataset.pending === 'true');
         }
       });
     });
   }
 
   refreshWhitelistDisplay() {
-    if (this.whitelist) this.updateWhitelistDisplay(this.whitelist);
+    if (this.whitelist) this.updateWhitelistDisplay(this.whitelist, this.pendingReview);
   }
 
   setRemoveWhitelistHandler(handler) {

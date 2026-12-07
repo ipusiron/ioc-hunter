@@ -30,6 +30,10 @@ const I18n = (() => {
     'whitelist.enable': 'ホワイトリストを有効にする',
     'whitelist.empty': 'ホワイトリストは空です',
     'whitelist.remove': '{value} を除外リストから外す',
+    'whitelist.caseHelp': 'URLのパス・クエリー、POSIXパスは大文字小文字を区別します。URLのスキームとホスト名は区別しません。変更後は「解析」を押してください。',
+    'whitelist.pendingHeading': '再登録が必要な旧設定（除外には使いません）',
+    'whitelist.pendingHelp': '旧形式で大文字小文字が失われた項目、または未対応の保存形式です。下の値を参考に正しい表記を入力し直すと有効になります。不要な項目は×で削除できます。',
+    'whitelist.removePending': '{value} を再登録待ちの一覧から削除する',
 
     'results.heading': '🔍 抽出結果',
     'status.done': '解析が完了しました。',
@@ -94,7 +98,8 @@ const I18n = (() => {
     'error.emptyInput': '分析するテキストを入力してください。',
     'error.correlation': '関連性分析に失敗しました。',
     'error.analyze': '分析中にエラーが発生しました: {message}',
-    'error.duplicateIoc': '無効なIOCまたはすでに追加済みです',
+    'error.duplicateIoc': 'このIOCはすでに追加済みです。',
+    'error.invalidIoc': '対応するIOCを1つだけ入力してください。説明文や複数の値を含む入力、未対応の形式は登録できません。',
     'error.noExportData': 'エクスポートするデータがありません',
     'error.unsupportedFormat': 'サポートされていない形式です',
 
@@ -213,6 +218,13 @@ const I18n = (() => {
     'whitelist.enable': 'Enable the whitelist',
     'whitelist.empty': 'The whitelist is empty',
     'whitelist.remove': 'Remove {value} from the whitelist',
+    'whitelist.caseHelp': 'URL paths and queries, and POSIX paths, are case-sensitive. URL schemes and hosts are not. '
+      + 'Press Analyse after changing the list.',
+    'whitelist.pendingHeading': 'Old entries to re-enter (not used for exclusions)',
+    'whitelist.pendingHelp': 'These entries lost case in the old format or use an unsupported storage format. '
+      + 'Use the values below as a reference and enter the correct spelling to activate them. '
+      + 'Remove unwanted entries with ×.',
+    'whitelist.removePending': 'Remove {value} from the entries awaiting review',
 
     'results.heading': '🔍 Extracted IOCs',
     'status.done': 'Analysis complete.',
@@ -277,7 +289,8 @@ const I18n = (() => {
     'error.emptyInput': 'Enter the text you want to analyse.',
     'error.correlation': 'The correlation analysis failed.',
     'error.analyze': 'Something went wrong during the analysis: {message}',
-    'error.duplicateIoc': 'That IOC is not valid, or it is already on the list',
+    'error.duplicateIoc': 'That IOC is already on the list.',
+    'error.invalidIoc': 'Enter one supported IOC only. Descriptive text, multiple values and unsupported formats cannot be added.',
     'error.noExportData': 'There is nothing to export',
     'error.unsupportedFormat': 'That format is not supported',
 
